@@ -1,0 +1,37 @@
+def enqueue(a, r):
+    r += 1
+    l[r] = a
+    return r
+
+def dequeue(f, r):
+    print(l[f])
+    f += 1
+    return f
+
+def display(f, r):
+    for i in range(f, r + 1):
+        print(l[i])
+def front(f, r):
+    print(l[f])
+
+def rear(f, r):
+    print(l[r])
+
+r = -1
+f = 0
+l = [0] * 15
+np = int(input())
+for in range(np):
+    ip = list(map(int, input().split()))
+    op = ip[0]
+
+    if op == 1:
+        r = enqueue(ip[1], r)
+    elif op == 2:
+        f = dequeue(f, r)
+    elif op == 3:
+        display(f, r)
+    elif op == 4:
+        front(f, r)
+    elif op == 5:
+        rear(f, r)
